@@ -2,6 +2,11 @@
 
 These instructions apply only to this repository.
 
+## Git commits
+
+Use the [git-commit skill](.agents/skills/git-commit/SKILL.md) whenever creating Git commits.
+
+
 ## Official Flutter and Dart skills
 
 Official skills are installed in `.agents/skills/` from `flutter/agent-plugins`
