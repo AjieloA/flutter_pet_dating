@@ -76,3 +76,5 @@ app.*.map.json
 *.pem
 *.p12
 *.mobileprovision
+# Widget Preview related
+.widget_preview/
