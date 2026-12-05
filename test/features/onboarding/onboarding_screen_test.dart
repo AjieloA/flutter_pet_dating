@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:petdating/features/onboarding/onboarding_screen.dart';
+import 'package:petdating/features/onboarding/widgets/onboarding_widget.dart';
 
 void main() {
   for (final scenario in [
@@ -32,8 +33,28 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
-      expect(find.text('Welcome to Luppy !'), findsOneWidget);
+      final pageView = find.byType(PageView);
+      final visiblePages = find.descendant(
+        of: pageView,
+        matching: find.byType(OnboardingWidget),
+      );
+      expect(find.text('Welcome to Luppy').hitTestable(), findsOneWidget);
       expect(tester.getTopLeft(find.text('Skip')).dy, greaterThanOrEqualTo(24));
+      expect(
+        tester.getSize(pageView).height,
+        tester.getSize(visiblePages).height,
+      );
+
+      for (final title in ["Create your dog's profile.", 'Start swiping!']) {
+        await tester.drag(pageView, Offset(-scenario.size.width * 0.8, 0));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expect(find.text(title).hitTestable(), findsOneWidget);
+        expect(
+          tester.getSize(pageView).height,
+          tester.getSize(visiblePages).height,
+        );
+      }
 
       final button = find.byWidgetPredicate(
         (widget) => widget is Semantics && widget.properties.label == 'Next',
