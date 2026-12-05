@@ -2,6 +2,20 @@
 
 These instructions apply only to this repository.
 
+## Authorization and scope
+
+Modify files or run commands that write to disk only as needed to fulfill a
+concrete implementation request or a specific plan the user clearly approves.
+Skip unrelated refactoring and cleanup.
+
+Analysis, review, explanation, and planning alone are read-only, including
+caches, temporary files, and generated output. Return the requested findings
+or plan.
+
+Before acting outside the authorized scope, ask for approval and describe the
+action, why it is needed, and its expected impact. Continue independent work
+within scope.
+
 ## Git commits
 
 Use the [git-commit skill](.agents/skills/git-commit/SKILL.md) whenever creating Git commits.
