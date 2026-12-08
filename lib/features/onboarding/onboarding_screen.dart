@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:petdating/core/app_texts.dart';
+import 'package:petdating/features/auth/welcome_screen.dart';
 
 import '../../core/app_assets.dart';
 import '../../core/app_colors.dart';
 import 'widgets/onboarding_widget.dart';
 
+/// 展示可横向滑动的引导页，并在跳过或完成引导时进入欢迎页。
 class OnboardingScreen extends StatefulWidget {
   const new({super.key});
 
@@ -21,22 +23,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   static const _buttonSize = 80.0;
   int _index = 0;
   final PageController _controller = PageController();
+  // PageView 按列表顺序展示应用介绍、宠物资料和滑动匹配三步。
   final List<Widget> _subPage = [
     OnboardingWidget(
-      index: 0,
       title: "Welcome to Luppy",
       subTitle: "With our easy-to-use app, you can browse profiles, send messages, and arrange meetups with other dog owners in your area.",
       imgPath: AppAssets.onboardingImage1,
     ),
     OnboardingWidget(
-      index: 1,
       title: "Create your dog's profile.",
       subTitle: "Include information about your dog's breed, size, temperament, energy level, and play style.",
       imgPath: AppAssets.onboardingImage2,
-      subtitleBelowImage: true,
+      imgIdx: 1,
     ),
     OnboardingWidget(
-      index: 2,
       title: "Start swiping!",
       subTitle: "Once you've created your dog's profile, you can start swiping through potential matches.",
       imgPath: AppAssets.onboardingImage3,
@@ -56,11 +56,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            // 顶部操作区将跳过按钮靠右放置。
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 TextButton(
-                  onPressed: () => {print('onclick')},
+                  // 用欢迎页替换引导页，返回时不会重新进入引导。
+                  onPressed: () => {
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(
+                        builder: (route) => const WelcomeScreen(),
+                      ),
+                    ),
+                  },
                   child: AppTexts.light(text: 'Skip'),
                 ),
               ],
@@ -157,7 +165,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             child: InkWell(
                               customBorder:
                                   const CircleBorder(), // 水波纹与高亮使用圆形边界。
-                              // 保留占位点击行为，下一步逻辑暂不接入。
+                              // 推进引导页；在最后一页点击时，改用欢迎页替换引导页。
                               onTap: () {
                                 final int idx = _index + 1;
                                 _controller.animateToPage(
@@ -165,13 +173,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   duration: Duration(milliseconds: 300),
                                   curve: Curves.easeInCubic,
                                 );
+                                if (idx >= _subPage.length) {
+                                  Navigator.of(context).pushReplacement(
+                                    MaterialPageRoute(
+                                      builder: (route) => const WelcomeScreen(),
+                                    ),
+                                  );
+                                }
                               },
                               child: Center(
                                 child: ImageIcon(
                                   AssetImage(
                                     AppAssets.arrowForward,
                                   ), // 下一步箭头的本地资源。
-                                  color: AppColors.lightTextColor, // 将图标着色为浅色。
+                                  color: AppColors.lightColor, // 将图标着色为浅色。
                                   size: 24, // 图标布局尺寸为 24 个逻辑像素。
                                 ),
                               ),
